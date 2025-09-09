@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}
+  Delete Tweet
+{% endblock %}
+
+{% block content %}
+  <link rel="stylesheet" href="{% static 'tweet_confirm_delete.css' %}">
+
+  <div class="container">
+    <div class="delete-box">
+      <h1 class="heading">Are you sure you want to delete this tweet?</h1>
+
+      <form method="POST">
+        {% csrf_token %}
+        <button class="delete-button" type="submit">Delete</button>
+        <a class="cancel-button" href="{% url 'tweet_list' %}">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

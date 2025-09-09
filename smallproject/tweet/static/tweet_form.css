@@ -1,0 +1,103 @@
+/* Page container */
+.form-page {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Subtitle */
+.form-subtitle {
+  text-align: center;
+  color: #333;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+}
+
+/* Form layout */
+.tweet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Style for form fields */
+.tweet-form p {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+}
+
+.tweet-form label {
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+.tweet-form input[type="text"],
+.tweet-form textarea,
+.tweet-form input[type="file"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.tweet-form input[type="text"]:focus,
+.tweet-form textarea:focus,
+.tweet-form input[type="file"]:focus {
+  border-color: #1da1f2;
+  outline: none;
+}
+
+/* Submit button */
+.btn.submit-btn {
+  background-color: #1da1f2;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn.submit-btn:hover {
+  background-color: #0d8ddb;
+}
+
+/* Back button */
+.back-link {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.btn.back-btn {
+  background-color: #f4f4f4;
+  color: #333;
+  padding: 10px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.btn.back-btn:hover {
+  background-color: #ddd;
+}
+
+/* Responsive */
+@media screen and (max-width: 600px) {
+  .form-page {
+    margin: 20px;
+    padding: 15px;
+  }
+
+  .form-subtitle {
+    font-size: 1.2rem;
+  }
+}

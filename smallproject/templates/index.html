@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}
+  Tweet App Home
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'index.css' %}">
+
+<div class="home-container">
+  <h1 class="home-title">Welcome to Tweet App</h1>
+  <p class="home-description">Connect, share, and see what’s trending in the world of tweets.</p>
+  <a href="{% url 'tweet_list' %}" class="btn continue-btn">Continue</a>
+</div>
+{% endblock %}

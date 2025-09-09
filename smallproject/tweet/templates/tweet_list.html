@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}
+  All Tweets
+{% endblock %}
+
+{% block content %}
+  <link rel="stylesheet" href="{% static 'tweet_list.css' %}">
+
+  <div class="tweet-page">
+    <div class="add-tweet">
+      <a href="{% url 'create_tweet' %}" class="btn primary-btn">Add Tweet</a>
+    </div>
+
+    <div class="tweets-container">
+      {% for tweet in tweets %}
+        <div class="tweet-card">
+          <h3 class="tweet-user">{{ tweet.user.username }}</h3>
+          <p class="tweet-text">{{ tweet.text }}</p>
+          {% if tweet.photo %}
+            <img src="{{ tweet.photo.url }}" alt="Tweet Image" class="tweet-image">
+          {% endif %}
+          <small class="tweet-date">Posted on: {{ tweet.createdAt }}</small>
+          <div class="tweet-actions">
+            {% if tweet.user == user %}
+            <a href="{% url 'tweet_edit' tweet.id %}" class="btn edit-btn">Edit</a>
+            <a href="{% url 'tweet_delete' tweet.id %}" class="btn delete-btn">Delete</a>
+            {% endif %}
+          </div>
+        </div>
+      {% empty %}
+        <p class="no-tweets">No tweets available. Add one!</p>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

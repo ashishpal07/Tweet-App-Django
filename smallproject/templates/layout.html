@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static 'layout.css' %}" />
+    <title>{% block title %} tweet app {% endblock %}</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="/" class="nav-logo">TweetApp</a>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="{% url 'tweet_list' %}" class="nav-link">Home</a>
+          </li>
+
+          {% if user.is_authenticated %}
+          <li class="nav-item">
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button class="nav-item">Logout</button>
+            </form>
+          </li>
+          {% else %}
+          <li class="nav-item">
+            <a href="{% url 'login' %}" class="nav-button">Login</a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'register' %}" class="nav-button">Register</a>
+          </li>
+          {% endif %}
+        </ul>
+        <div class="nav-toggle" id="mobile-menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">{% block content %} {% endblock %}</div>
+  </body>
+</html>

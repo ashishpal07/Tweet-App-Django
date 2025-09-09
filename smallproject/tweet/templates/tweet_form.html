@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}
+  Tweet Form
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'tweet_form.css' %}" />
+
+<div class="form-page">
+  {% if form.instance.pk %}
+    <h2 class="form-subtitle">Edit Tweet</h2>
+  {% else %}
+    <h2 class="form-subtitle">Create Tweet</h2>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="tweet-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn submit-btn">Submit</button>
+  </form>
+
+  <div class="back-link">
+    <a href="{% url 'tweet_list' %}" class="btn back-btn">Back to Tweets</a>
+  </div>
+</div>
+{% endblock %}
